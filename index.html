@@ -390,10 +390,15 @@ body{background:var(--g);min-height:100vh;}
         <div style="font-size:11px;font-weight:800;color:#E8613A;letter-spacing:2px;">CHEF</div>
         <div style="font-size:9px;color:#A89880;">LABO</div>
       </button>
-      <button onclick="goPin('manager','Espace Manager')" style="flex:1;background:#F7F0E4;border:1px solid rgba(123,94,167,.15);border-radius:16px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;transition:all .2s;">
+      <button onclick="goPin('manager','Manager Ouest')" style="flex:1;background:#F7F0E4;border:1px solid rgba(123,94,167,.15);border-radius:16px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;transition:all .2s;">
         <div style="width:40px;height:40px;border-radius:11px;background:#8B1A2B;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#F5F0E8;letter-spacing:-1px;">M</div>
         <div style="font-size:11px;font-weight:800;color:#8B1A2B;letter-spacing:2px;">MANAGER</div>
-        <div style="font-size:9px;color:#A89880;">Fournisseurs</div>
+        <div style="font-size:9px;color:#A89880;">Fournisseurs · Ouest</div>
+      </button>
+      <button onclick="goPin('managerNord','Manager Nord')" style="flex:1;background:#F7F0E4;border:1px solid rgba(123,94,167,.15);border-radius:16px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;transition:all .2s;">
+        <div style="width:40px;height:40px;border-radius:11px;background:#8B1A2B;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#F5F0E8;letter-spacing:-1px;">M</div>
+        <div style="font-size:11px;font-weight:800;color:#8B1A2B;letter-spacing:2px;">MANAGER</div>
+        <div style="font-size:9px;color:#A89880;">Fournisseurs · Nord</div>
       </button>
     </div>
 
@@ -434,6 +439,16 @@ body{background:var(--g);min-height:100vh;}
         <button onclick="goPin('DuParc','DuParc')" style="background:#F7F0E4;border:1px solid rgba(139,114,80,.15);border-radius:11px;padding:9px 13px;display:flex;align-items:center;gap:11px;cursor:pointer;">
           <div style="width:30px;height:30px;border-radius:7px;background:#1E5C3A;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="14" height="14" viewBox="-8 -8 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M 0 -0.3 C -1.5 -1.8 -2.2 -4.5 -1.1 -7 C -0.5 -8.5 0.5 -8.5 1.1 -7 C 2.2 -4.5 1.5 -1.8 0 -0.3Z" fill="#DCE775" transform="rotate(-60)"/><path d="M 0 -0.3 C -2.7 -2.7 -4.5 -7 -2.3 -10.5 C -1.1 -12.5 1.1 -12.5 2.3 -10.5 C 4.5 -7 2.7 -2.7 0 -0.3Z" fill="#558B2F" transform="rotate(30)"/><path d="M 0 -0.3 C -2 -2.2 -3.4 -5.6 -1.9 -8.6 C -0.9 -10.5 0.9 -10.5 1.9 -8.6 C 3.4 -5.6 2 -2.2 0 -0.3Z" fill="#E8613A" transform="rotate(150)"/></svg></div>
           <div style="font-size:10px;font-weight:700;color:#3D2E1E;flex:1;text-align:left;">Duparc</div>
+          <div style="font-size:14px;color:#C4B49A;">›</div>
+        </button>
+        <button onclick="goPin('Village','Village')" style="background:#F7F0E4;border:1px solid rgba(139,114,80,.15);border-radius:11px;padding:9px 13px;display:flex;align-items:center;gap:11px;cursor:pointer;">
+          <div style="width:30px;height:30px;border-radius:7px;background:#1E5C3A;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="14" height="14" viewBox="-8 -8 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M 0 -0.3 C -1.5 -1.8 -2.2 -4.5 -1.1 -7 C -0.5 -8.5 0.5 -8.5 1.1 -7 C 2.2 -4.5 1.5 -1.8 0 -0.3Z" fill="#DCE775" transform="rotate(-60)"/><path d="M 0 -0.3 C -2.7 -2.7 -4.5 -7 -2.3 -10.5 C -1.1 -12.5 1.1 -12.5 2.3 -10.5 C 4.5 -7 2.7 -2.7 0 -0.3Z" fill="#558B2F" transform="rotate(30)"/><path d="M 0 -0.3 C -2 -2.2 -3.4 -5.6 -1.9 -8.6 C -0.9 -10.5 0.9 -10.5 1.9 -8.6 C 3.4 -5.6 2 -2.2 0 -0.3Z" fill="#E8613A" transform="rotate(150)"/></svg></div>
+          <div style="font-size:10px;font-weight:700;color:#3D2E1E;flex:1;text-align:left;">Village</div>
+          <div style="font-size:14px;color:#C4B49A;">›</div>
+        </button>
+        <button onclick="goPin('TukTuk','Tuk-Tuk')" style="background:#F7F0E4;border:1px solid rgba(139,114,80,.15);border-radius:11px;padding:9px 13px;display:flex;align-items:center;gap:11px;cursor:pointer;">
+          <div style="width:30px;height:30px;border-radius:7px;background:#1E5C3A;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="14" height="14" viewBox="-8 -8 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M 0 -0.3 C -1.5 -1.8 -2.2 -4.5 -1.1 -7 C -0.5 -8.5 0.5 -8.5 1.1 -7 C 2.2 -4.5 1.5 -1.8 0 -0.3Z" fill="#DCE775" transform="rotate(-60)"/><path d="M 0 -0.3 C -2.7 -2.7 -4.5 -7 -2.3 -10.5 C -1.1 -12.5 1.1 -12.5 2.3 -10.5 C 4.5 -7 2.7 -2.7 0 -0.3Z" fill="#558B2F" transform="rotate(30)"/><path d="M 0 -0.3 C -2 -2.2 -3.4 -5.6 -1.9 -8.6 C -0.9 -10.5 0.9 -10.5 1.9 -8.6 C 3.4 -5.6 2 -2.2 0 -0.3Z" fill="#E8613A" transform="rotate(150)"/></svg></div>
+          <div style="font-size:10px;font-weight:700;color:#3D2E1E;flex:1;text-align:left;">Tuk-Tuk</div>
           <div style="font-size:14px;color:#C4B49A;">›</div>
         </button>
       </div>
@@ -516,9 +531,21 @@ body{background:var(--g);min-height:100vh;}
 
 <script>
 // Default PINs (overridden by Firebase if saved)
-let PINS={chef:'1245',manager:'2356',LePort:'2626',SacreCoeur:'2323',Portail:'2424',Savannah:'2727',ZAC2000:'2525',SaintDenis:'2828',DuParc:'2929'};
-const STORE_KEYS=['LePort','SacreCoeur','Portail','Savannah','ZAC2000','SaintDenis','DuParc'];
-const STORE_NAMES={LePort:'Le Port',SacreCoeur:'Sacré Coeur',Portail:'Portail',Savannah:'Savannah',ZAC2000:'ZAC 2000',SaintDenis:'Saint-Denis',DuParc:'Duparc'};
+let PINS={chef:'1245',manager:'2356',LePort:'2626',SacreCoeur:'2323',Portail:'2424',Savannah:'2727',ZAC2000:'2525',SaintDenis:'2828',DuParc:'2929',Village:'3030',TukTuk:'3131',managerNord:'3232'};
+const STORE_KEYS=['LePort','SacreCoeur','Portail','Savannah','ZAC2000','SaintDenis','DuParc','Village','TukTuk'];
+// ---- ZONES MANAGER : chaque point de vente dépend d'un manager (Ouest ou Nord).
+// Tout PDV absent de ZONES.Ouest est rattaché au Manager Nord.
+const ZONES={Ouest:['LePort','SacreCoeur','Portail','Savannah','ZAC2000'],Nord:['SaintDenis','DuParc','Village','TukTuk']};
+let MGR_ZONE='Ouest'; // zone du manager connecté
+function zoneOf(sk){return ZONES.Ouest.includes(sk)?'Ouest':'Nord';}
+function zoneStores(){return ZONES[MGR_ZONE]||STORE_KEYS;}
+function inZone(o){return zoneStores().includes(o.storeKey);}
+function mgrOrders(){return db.manager.filter(inZone);}
+function zPertes(){return db.pertesPDV.filter(inZone);}
+function curNotice(){return MGR_ZONE==='Nord'?db.noticeNord:db.notice;}
+// PDV limités au seul LABO (aucun aujourd'hui) : ex. LABO_ONLY=['SaintDenis']
+const LABO_ONLY=[];
+const STORE_NAMES={LePort:'Le Port',SacreCoeur:'Sacré Coeur',Portail:'Portail',Savannah:'Savannah',ZAC2000:'ZAC 2000',SaintDenis:'Saint-Denis',DuParc:'Duparc',Village:'Village',TukTuk:'Tuk-Tuk'};
 const PDV_CATS=['LABO','PRO A PRO','PACKAGING','HYGIENE','BOISSON','BIO IMPORT','FL','AUTRES'];
 const INV_SECTIONS=['LABO','PRO A PRO','PACKAGING','HYGIENE','BOISSON','BIO IMPORT','FL','AUTRES'];
 const PDV_CAT_LABELS={'LABO':'LABO','PRO A PRO':'PRO A PRO','PACKAGING':'PACKAGING','HYGIENE':'HYGIÈNE','BOISSON':'BOISSON','BIO IMPORT':'BIO IMPORT','FL':'F&L','AUTRES':'AUTRES'};
@@ -664,7 +691,7 @@ function fmtPrice(p){return p>0?(p.toFixed(2).replace('.',',')+' €'):'—';}
 
 // State
 let st={profile:'',storeKey:'',pin:'',quantities:{},stocks:{},checked:{},deliveryDate:''};
-const db={chef:[],manager:[],chefHistory:[],managerHistory:[],stocks:[],catalogue:{},notice:null,inventories:[],pertesPDV:[],pertesChef:[],stockLabo:[]};
+const db={chef:[],manager:[],chefHistory:[],managerHistory:[],stocks:[],catalogue:{},notice:null,noticeNord:null,inventories:[],pertesPDV:[],pertesChef:[],stockLabo:[]};
 let editKey='',editTmpQty=0;
 let lastSeenChef=0,lastSeenMgr=0;
 
@@ -710,9 +737,12 @@ function initFirebaseListeners(){
       });
     }else{db.catalogue={};}
   });
-  // Listen for manager messages
+  // Listen for manager messages (un message par zone : Ouest = 'notice', Nord = 'notice_nord')
   onSnapshot(doc(fdb,'messages','notice'),snap=>{
     if(snap.exists()){db.notice=snap.data();}else{db.notice=null;}
+  });
+  onSnapshot(doc(fdb,'messages','notice_nord'),snap=>{
+    if(snap.exists()){db.noticeNord=snap.data();}else{db.noticeNord=null;}
   });
   // Listen for inventories
   // Listen for PINs
@@ -768,7 +798,7 @@ else document.addEventListener('firebaseReady',initFirebaseListeners);
 function updateBadges(){
   // Update tab badges if chef/manager space open
   const chefNew=db.chef.filter(o=>o.timestamp>lastSeenChef).length;
-  const mgrNew=db.manager.filter(o=>o.timestamp>lastSeenMgr).length;
+  const mgrNew=mgrOrders().filter(o=>o.timestamp>lastSeenMgr).length;
   // Store counts for when spaces open
   window._chefNewCount=chefNew;
   window._mgrNewCount=mgrNew;
@@ -872,7 +902,7 @@ function pdel(){st.pin=st.pin.slice(0,-1);document.querySelectorAll('.pdot').for
 function checkPin(){
   if(st.pin===PINS[st.profile]){
     if(st.profile==='chef')openChef();
-    else if(st.profile==='manager'){lastSeenMgr=Date.now();openManager();}
+    else if(st.profile==='manager'||st.profile==='managerNord'){MGR_ZONE=st.profile==='managerNord'?'Nord':'Ouest';lastSeenMgr=Date.now();openManager();}
     else{st.storeKey=st.profile;openStore();}
   }else{
     document.getElementById('perr').textContent='Code incorrect. Réessayez.';
@@ -887,15 +917,17 @@ function openStore(){
   document.getElementById('ss-badge').textContent=STORE_NAMES[st.storeKey];
   document.getElementById('ss-date-badge').textContent=fmtDate().split(' ').slice(0,2).join(' ');
   buildPdvTabs();
-  if(st.profile!=='SaintDenis')buildPertesTab();
+  if(!LABO_ONLY.includes(st.profile))buildPertesTab();
   show('ss');
   // Show manager notice if exists
-  if(db.notice&&db.notice.message){
+  const _nd0=document.getElementById('pdv-notice');if(_nd0)_nd0.style.display='none'; // masque le message d'un PDV précédent
+  const _zn=zoneOf(st.storeKey)==='Nord'?db.noticeNord:db.notice;
+  if(_zn&&_zn.message){
     const noticeDiv=document.getElementById('pdv-notice');
     if(noticeDiv){
       noticeDiv.style.display='block';
-      document.getElementById('pdv-notice-text').textContent=db.notice.message;
-      if(db.notice.date)document.getElementById('pdv-notice-date').textContent='Message du '+db.notice.date;
+      document.getElementById('pdv-notice-text').textContent=_zn.message;
+      if(_zn.date)document.getElementById('pdv-notice-date').textContent='Message du '+_zn.date;
     }
   }
 }
@@ -904,7 +936,7 @@ function buildPdvTabs(){
   const tabsEl=document.getElementById('ss-tabs');
   const tcsEl=document.getElementById('ss-tcs');
   tabsEl.innerHTML='';tcsEl.innerHTML='';
-  const activeCats=st.profile==='SaintDenis'?['LABO']:PDV_CATS;
+  const activeCats=LABO_ONLY.includes(st.profile)?['LABO']:PDV_CATS;
   activeCats.forEach((cat,ci)=>{
     const label=PDV_CAT_LABELS[cat];
     const dest=catDest(cat);
@@ -991,7 +1023,7 @@ function buildPdvTabs(){
     tcsEl.appendChild(tc);
   });
   updateFooter();
-  if(st.profile==='SaintDenis')return;
+  if(LABO_ONLY.includes(st.profile))return;
   // Add Inventaire tab
   const invBtn=document.createElement('button');
   invBtn.className='tab';
@@ -1017,7 +1049,7 @@ function buildPdvTabs(){
   invDateBar.appendChild(invDateInp);
   invBody.appendChild(invDateBar);
   // Build sections
-  const activeInvSections=st.profile==='SaintDenis'?['LABO']:INV_SECTIONS;
+  const activeInvSections=LABO_ONLY.includes(st.profile)?['LABO']:INV_SECTIONS;
   activeInvSections.forEach(cat=>{
     const prods=PRODUCTS[cat]||[];
     if(!prods.length)return;
@@ -1122,7 +1154,7 @@ function buildPertesTab(){
   datebar.appendChild(di);
   perteBody.appendChild(datebar);
   // All products grouped by cat
-  const ALL_CATS=st.profile==='SaintDenis'?['LABO']:['LABO','PRO A PRO','BOISSON','BIO IMPORT','FL','AUTRES'];
+  const ALL_CATS=LABO_ONLY.includes(st.profile)?['LABO']:['LABO','PRO A PRO','BOISSON','BIO IMPORT','FL','AUTRES'];
   st.pertes=st.pertes||{};
   ALL_CATS.forEach(cat=>{
     const prods=PRODUCTS[cat]||[];
@@ -1732,7 +1764,7 @@ function renderChefDashboard(tcid){
   html+='<div class="dash-summary">';
   html+='<div class="dash-card"><div class="dash-card-lbl">Commandes LABO</div><div class="dash-card-val">'+totalOrders+'</div><div class="dash-card-sub">en attente</div></div>';
   html+='<div class="dash-card"><div class="dash-card-lbl">Articles commandés</div><div class="dash-card-val">'+totalArticles+'</div><div class="dash-card-sub">au total</div></div>';
-  html+='<div class="dash-card"><div class="dash-card-lbl">PDV actifs</div><div class="dash-card-val">'+activePDVs+'/5</div><div class="dash-card-sub">ont commandé</div></div>';
+  html+='<div class="dash-card"><div class="dash-card-lbl">PDV actifs</div><div class="dash-card-val">'+activePDVs+'/'+STORE_KEYS.length+'</div><div class="dash-card-sub">ont commandé</div></div>';
   html+='<div class="dash-card" style="border-left:3px solid var(--or);"><div class="dash-card-lbl">Pertes LABO</div><div class="dash-card-val" style="color:var(--or);">'+totalPertes+'</div><div class="dash-card-sub">'+(db.pertesChef.length>0?db.pertesChef.length+' saisie(s)':'Aucune saisie')+'</div></div>';
   html+='</div>';
   // Orders per PDV
@@ -1978,6 +2010,8 @@ async function deleteCustomProduct(idx,name,isCustom){
 // Manager
 function openManager(){
   lastSeenMgr=Date.now();
+  const _hv=document.querySelector('#sm .hdr-val');if(_hv)_hv.textContent='ESPACE MANAGER '+MGR_ZONE.toUpperCase();
+  const _hb=document.querySelector('#sm .hdr-badge');if(_hb)_hb.textContent='📊 Manager '+MGR_ZONE;
   const tabs=['dashboard',...MGR_CATS,'inventaires_mgr','pertes_mgr_tab','tarifs_mgr','settings_mgr','hist_mgr'];
   buildTabs('sm-tabs','sm-tcs',tabs,(cat,tcid)=>{
     if(cat==='dashboard')renderDashboard(tcid);
@@ -1994,7 +2028,7 @@ function openManager(){
     if(cat==='tarifs_mgr')return 'Tarifs';
     if(cat==='settings_mgr')return 'Parametres';
     if(cat==='hist_mgr')return 'Historique';
-    const cnt=db.manager.filter(o=>!o.treated&&o.cats&&o.cats.includes(cat)).length;
+    const cnt=mgrOrders().filter(o=>!o.treated&&o.cats&&o.cats.includes(cat)).length;
     const label=MGR_CAT_LABELS[cat]||cat;
     return label+(cnt>0?' ('+cnt+')':'');
   });
@@ -2003,7 +2037,7 @@ function openManager(){
 
 function renderDashboard(tcid){
   const tc=document.getElementById(tcid);
-  const activeOrders=db.manager.filter(o=>!o.treated);
+  const activeOrders=mgrOrders().filter(o=>!o.treated);
   const totalArticles=activeOrders.reduce((s,o)=>s+Object.values(o.quantities).reduce((a,b)=>a+b,0),0);
   const activePDVs=new Set(activeOrders.map(o=>o.storeKey)).size;
   const activeFournisseurs=new Set(activeOrders.flatMap(o=>o.cats||[])).size;
@@ -2013,7 +2047,7 @@ function renderDashboard(tcid){
     const prods=PRODUCTS[cat]||[];
     let total=0;
     const pdvData={};
-    STORE_KEYS.forEach(sk=>{
+    zoneStores().forEach(sk=>{
       const skOrders=activeOrders.filter(o=>o.storeKey===sk&&o.cats&&o.cats.includes(cat));
       const skTotal=skOrders.reduce((s,o)=>prods.reduce((ss,_,i)=>ss+(o.quantities[cat+'__'+i]||0),s),0);
       total+=skTotal;
@@ -2026,7 +2060,7 @@ function renderDashboard(tcid){
   // Summary cards
   html+='<div class="dash-summary">';
   html+='<div class="dash-card"><div class="dash-card-lbl">Articles en attente</div><div class="dash-card-val">'+totalArticles+'</div><div class="dash-card-sub">cette semaine</div></div>';
-  html+='<div class="dash-card"><div class="dash-card-lbl">PDV actifs</div><div class="dash-card-val">'+activePDVs+'/5</div><div class="dash-card-sub">ont commandé</div></div>';
+  html+='<div class="dash-card"><div class="dash-card-lbl">PDV actifs</div><div class="dash-card-val">'+activePDVs+'/'+zoneStores().length+'</div><div class="dash-card-sub">ont commandé</div></div>';
   html+='<div class="dash-card"><div class="dash-card-lbl">Fournisseurs</div><div class="dash-card-val">'+activeFournisseurs+'</div><div class="dash-card-sub">avec commandes</div></div>';
   html+='<div class="dash-card"><div class="dash-card-lbl">Commandes</div><div class="dash-card-val">'+activeOrders.length+'</div><div class="dash-card-sub">en attente traitement</div></div>';
   html+='</div>';
@@ -2036,7 +2070,7 @@ function renderDashboard(tcid){
   html+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">';
   html+='<span style="font-size:20px;">📢</span>';
   html+='<div style="flex:1;"><div style="font-size:12px;font-weight:700;color:#2C2C2A;">Message aux points de vente</div>';
-  html+='<div style="font-size:10px;color:var(--gr);">'+(db.notice&&db.notice.message?'Dernier message : '+db.notice.date:'Aucun message envoyé')+'</div></div></div>';
+  html+='<div style="font-size:10px;color:var(--gr);">'+(curNotice()&&curNotice().message?'Dernier message : '+curNotice().date:'Aucun message envoyé')+'</div></div></div>';
   html+='<textarea id="mgr-notice-text" style="width:100%;border:.5px solid var(--bd);border-radius:8px;padding:9px;font-size:12px;min-height:60px;resize:none;font-family:inherit;" placeholder="Ex: Rappel — commandes avant 13h, fermeture lundi...">'+(db.notice&&db.notice.message?db.notice.message:'')+'</textarea>';
   html+='<button onclick="sendManagerNotice()" style="width:100%;margin-top:8px;padding:10px;border-radius:9px;border:none;font-size:12px;font-weight:700;cursor:pointer;background:var(--or);color:white;">📢 Envoyer aux PDV</button>';
   html+='</div>';
@@ -2057,18 +2091,18 @@ function renderDashboard(tcid){
   });
   html+='</div>';
   // Pertes summary in dashboard
-  const recentPertes=db.pertesPDV.slice(0,10);
+  const recentPertes=zPertes().slice(0,10);
   if(recentPertes.length){
     html+='<div style="margin-top:16px;background:white;border:.5px solid var(--bd);border-radius:11px;padding:14px;">';
     html+='<div style="font-size:11px;font-weight:700;color:var(--or);margin-bottom:10px;">Pertes PDV recentes</div>';
     // Summary by store
     const pertesByStore={};
-    db.pertesPDV.forEach(entry=>{
+    zPertes().forEach(entry=>{
       if(!pertesByStore[entry.storeKey])pertesByStore[entry.storeKey]={total:0,count:0};
       Object.values(entry.items||{}).forEach(item=>{pertesByStore[entry.storeKey].total+=(item.qty||0);pertesByStore[entry.storeKey].count++;});
     });
     html+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;">';
-    STORE_KEYS.forEach(sk=>{
+    zoneStores().forEach(sk=>{
       const p=pertesByStore[sk];
       html+='<div style="background:rgba(232,97,58,.06);border-radius:8px;padding:9px 11px;">';
       html+='<div style="font-size:10px;font-weight:700;color:#2C2C2A;">'+STORE_NAMES[sk]+'</div>';
@@ -2085,7 +2119,7 @@ function renderDashboard(tcid){
 function renderMgrCat(tcid,cat){
   const tc=document.getElementById(tcid);
   const prods=PRODUCTS[cat]||[];
-  const activeOrders=db.manager.filter(o=>!o.treated&&o.cats&&o.cats.includes(cat));
+  const activeOrders=mgrOrders().filter(o=>!o.treated&&o.cats&&o.cats.includes(cat));
   if(!activeOrders.length){
     let _emptyHtml='<div class="mgr-body"><div class="mgr-empty"><div style="font-size:36px;margin-bottom:10px;">📭</div>Aucune commande pour '+(MGR_CAT_LABELS[cat]||cat)+'.</div>';
     if(cat!=='LABO')_emptyHtml+='<div style="margin-top:12px;"><button onclick="openAddProductMgr(\''+cat+'\')" style="width:100%;padding:11px;border-radius:9px;border:.5px dashed var(--g);font-size:12px;font-weight:700;cursor:pointer;background:rgba(30,92,58,.06);color:var(--g);">+ Ajouter un produit à cet onglet</button></div>';
@@ -2189,7 +2223,7 @@ function renderInventairesMgr(tcid){
   }
   let html='<div class="mgr-body">';
   // Group by store
-  STORE_KEYS.forEach(sk=>{
+  zoneStores().forEach(sk=>{
     const inv=db.inventories.find(x=>x.storeKey===sk);
     html+='<div class="ocard" style="margin-bottom:10px;">';
     html+='<div class="ocard-head"><span class="ocard-store" style="font-size:15px;font-weight:800;">'+STORE_NAMES[sk].toUpperCase()+'</span>';
@@ -2656,7 +2690,7 @@ function genFacturePDF(sk,startVal,endVal,factNum){
 
 function renderHistory(tcid,dest,filterDate){
   const tc=document.getElementById(tcid);
-  let history=dest==='chef'?db.chefHistory:db.managerHistory;
+  let history=dest==='chef'?db.chefHistory:db.managerHistory.filter(inZone);
   // Date filter UI
   let filterHtml='<div style="padding:10px 10px 0;display:flex;align-items:center;gap:8px;">';
   filterHtml+='<label style="font-size:11px;font-weight:600;color:var(--g);white-space:nowrap;">Filtrer par date :</label>';
@@ -2687,7 +2721,7 @@ function renderStocks(tcid){
   const tc=document.getElementById(tcid);
   if(!db.stocks.length){tc.innerHTML='<div class="mgr-body"><div class="mgr-empty"><div style="font-size:36px;margin-bottom:10px;">📦</div>Aucun stock reçu.</div></div>';return;}
   let html='<div class="mgr-body"><div class="five-cards">';
-  STORE_KEYS.forEach(sk=>{
+  zoneStores().forEach(sk=>{
     const sName=STORE_NAMES[sk];
     const s=db.stocks.find(x=>x.storeKey===sk);
     html+='<div class="pdv-card"><div class="pdv-card-head stock-card-head"><span class="pdv-card-name">'+sName+'</span>'+(s?'<span class="pdv-card-total">'+s.date+'</span>':'')+'</div>';
@@ -2864,13 +2898,17 @@ async function saveAddProd(){
 // ---- SETTINGS ----
 const PIN_LABELS={
   chef:'Chef (LABO)',
-  manager:'Manager',
+  manager:'Manager Ouest',
+  managerNord:'Manager Nord',
   LePort:'Le Port',
   SacreCoeur:'Sacre Coeur',
   Portail:'Portail',
   Savannah:'Savannah',
   ZAC2000:'ZAC 2000',
-  SaintDenis:'Saint-Denis'
+  SaintDenis:'Saint-Denis',
+  DuParc:'Duparc',
+  Village:'Village',
+  TukTuk:'Tuk-Tuk'
 };
 
 function renderSettings(tcid){
@@ -2883,13 +2921,13 @@ function renderSettings(tcid){
   info.innerHTML='<strong>Codes PIN</strong><br>Modifiez les codes d’acces. Les changements s’appliquent immediatement sur tous les appareils.';
   wrapper.appendChild(info);
   // PIN list
-  const allKeys=['chef','manager','LePort','SacreCoeur','Portail','Savannah','ZAC2000'];
+  const allKeys=['chef','manager','managerNord',...STORE_KEYS];
   allKeys.forEach(key=>{
     const card=document.createElement('div');
     card.style.cssText='background:white;border:.5px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;';
     const icon=document.createElement('div');
-    icon.style.cssText='width:36px;height:36px;border-radius:9px;background:'+(key==='chef'?'var(--g)':key==='manager'?'var(--pu)':'rgba(30,92,58,.1)')+';display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:'+(key==='chef'||key==='manager'?'white':'var(--g)')+';flex-shrink:0;';
-    icon.textContent=key==='chef'?'CH':key==='manager'?'MG':key.slice(0,2).toUpperCase();
+    icon.style.cssText='width:36px;height:36px;border-radius:9px;background:'+(key==='chef'?'var(--g)':key.startsWith('manager')?'var(--pu)':'rgba(30,92,58,.1)')+';display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:'+(key==='chef'||key==='manager'?'white':'var(--g)')+';flex-shrink:0;';
+    icon.textContent=key==='chef'?'CH':key==='manager'?'MO':key==='managerNord'?'MN':key.slice(0,2).toUpperCase();
     const info2=document.createElement('div');info2.style.cssText='flex:1;';
     const name=document.createElement('div');name.style.cssText='font-size:12px;font-weight:700;color:#2C2C2A;';name.textContent=PIN_LABELS[key];
     const codeEl=document.createElement('div');codeEl.style.cssText='font-size:11px;color:var(--lg);margin-top:2px;letter-spacing:3px;';
@@ -2954,8 +2992,8 @@ async function sendManagerNotice(){
   if(!text){alert('Veuillez saisir un message.');return;}
   const {doc,setDoc}=window.fsLib;
   const entry={message:text,date:fmtShort(),time:fmtTime(),sentAt:Date.now()};
-  await setDoc(window.fsLib.doc(window.firestoreDB,'messages','notice'),entry);
-  db.notice=entry;
+  await setDoc(window.fsLib.doc(window.firestoreDB,'messages',MGR_ZONE==='Nord'?'notice_nord':'notice'),entry);
+  if(MGR_ZONE==='Nord')db.noticeNord=entry;else db.notice=entry;
   alert('Message envoyé à tous les points de vente !');
 }
 
@@ -3117,7 +3155,7 @@ function renderPertesMgrTab(tcid){
   const tc=document.getElementById(tcid);
   let html='<div class="mgr-body">';
   // Month filter + PDF
-  const months=[...new Set(db.pertesPDV.map(p=>p.month).filter(Boolean))];
+  const months=[...new Set(zPertes().map(p=>p.month).filter(Boolean))];
   html+='<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">';
   html+='<select id="mgr-perte-filter" onchange="renderPertesMgrTab(\''+tcid+'\')" style="flex:1;border:.5px solid var(--bd);border-radius:7px;padding:7px;font-size:12px;">';
   html+='<option value="">Tous les mois</option>';
@@ -3126,10 +3164,10 @@ function renderPertesMgrTab(tcid){
   html+='<button onclick="genPertesPDF(\'manager\')" style="padding:8px 14px;border-radius:8px;border:none;font-size:11px;font-weight:700;cursor:pointer;background:var(--pu);color:white;">PDF Récap mensuel</button>';
   html+='</div>';
   const filter=document.getElementById('mgr-perte-filter')?document.getElementById('mgr-perte-filter').value:'';
-  const filtered=db.pertesPDV.filter(p=>!filter||p.month===filter);
+  const filtered=zPertes().filter(p=>!filter||p.month===filter);
   if(!filtered.length){html+='<div class="mgr-empty"><div class="empty-ic">📋</div>Aucune perte enregistrée.</div></div>';tc.innerHTML=html;return;}
   // Group by store
-  STORE_KEYS.forEach(sk=>{
+  zoneStores().forEach(sk=>{
     const storePertes=filtered.filter(p=>p.storeKey===sk);
     if(!storePertes.length)return;
     html+='<div style="margin-bottom:6px;font-size:10px;letter-spacing:1.5px;color:var(--gr);font-weight:700;text-transform:uppercase;padding:4px 0;border-bottom:.5px solid var(--bd);">'+STORE_NAMES[sk]+'</div>';
@@ -3152,7 +3190,7 @@ function genPertesPDF(dest){
   const{jsPDF}=window.jspdf;
   const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
   const W=210,M=15;
-  const data=dest==='chef'?db.pertesChef:db.pertesPDV;
+  const data=dest==='chef'?db.pertesChef:zPertes();
   // Get filter value
   const filterId=dest==='chef'?'chef-perte-filter':'mgr-perte-filter';
   const filterEl=document.getElementById(filterId);
@@ -3326,8 +3364,8 @@ function genMgrPDF(cat){
   const prods=PRODUCTS[cat]||[];const W=210,M=15;
   const subsOrder=getSubs(cat);const singleSub=hasSingleSub(cat);
   const label=MGR_CAT_LABELS[cat]||cat;
-  const activeOrders=db.manager.filter(o=>!o.treated&&o.cats&&o.cats.includes(cat));
-  STORE_KEYS.forEach((sk,si)=>{
+  const activeOrders=mgrOrders().filter(o=>!o.treated&&o.cats&&o.cats.includes(cat));
+  zoneStores().forEach((sk,si)=>{
     if(si>0)doc.addPage();
     const sName=STORE_NAMES[sk];
     const skOrders=activeOrders.filter(o=>o.storeKey===sk);
