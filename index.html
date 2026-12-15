@@ -686,6 +686,34 @@ const DEFAULT_TARIFS = {
 // Runtime tarifs (loaded from Firebase, fallback to DEFAULT_TARIFS)
 let TARIFS = {...DEFAULT_TARIFS};
 
+// ---- CATALOGUE ET TARIFS FOURNISSEURS PAR ZONE (Ouest / Nord) ----
+// Les produits LABO et leurs prix sont communs. Les produits fournisseurs ajoutés et les prix fournisseurs
+// sont propres à chaque zone : tarifs/prices + catalogue/mgr_custom = Ouest ; tarifs/prices_nord + catalogue/mgr_custom_nord = Nord.
+// Tant que le Nord n'a rien modifié, il hérite de l'Ouest ; à sa première modification, il enregistre sa propre copie.
+let CUR_ZONE='Ouest';
+const BASE_LEN={}; // nombre de produits "de base" (dans le code) par catégorie fournisseur
+Object.keys(PRODUCTS).forEach(c=>{if(c!=='LABO')BASE_LEN[c]=PRODUCTS[c].length;});
+window._mgrCustomShared={};window._mgrCustomNord=null;window._tShared={};window._tNord=null;
+function applyZoneProducts(){
+  Object.keys(BASE_LEN).forEach(c=>{PRODUCTS[c].length=BASE_LEN[c];});
+  const src=(CUR_ZONE==='Nord'&&window._mgrCustomNord)?window._mgrCustomNord:window._mgrCustomShared;
+  window._mgrCustomProds=JSON.parse(JSON.stringify(src||{}));
+  Object.keys(src||{}).forEach(cat=>{
+    (src[cat]||[]).forEach(p=>{
+      if(PRODUCTS[cat]&&!PRODUCTS[cat].find(x=>x.name===p.name))PRODUCTS[cat].push(p);
+    });
+  });
+}
+function recomputeTarifs(){
+  const sh=window._tShared||{},nd=window._tNord,t={...DEFAULT_TARIFS};
+  if(CUR_ZONE==='Nord'&&nd){
+    Object.keys(sh).forEach(k=>{if(k.startsWith('LABO__'))t[k]=sh[k];}); // prix LABO communs
+    Object.assign(t,nd);                                                  // prix fournisseurs du Nord
+  }else Object.assign(t,sh);
+  TARIFS=t;
+}
+function setZone(z){CUR_ZONE=z;applyZoneProducts();recomputeTarifs();}
+
 function getPrice(key){return TARIFS[key]||DEFAULT_TARIFS[key]||0;}
 function fmtPrice(p){return p>0?(p.toFixed(2).replace('.',',')+' €'):'—';}
 
@@ -757,25 +785,21 @@ function initFirebaseListeners(){
   });
   // Load custom manager products
   window.fsLib.onSnapshot(window.fsLib.doc(fdb,'catalogue','mgr_custom'),snap=>{
-    if(snap.exists()){
-      const data=snap.data();
-      window._mgrCustomProds=data.products||{};
-      Object.keys(window._mgrCustomProds).forEach(cat=>{
-        const prods=window._mgrCustomProds[cat]||[];
-        prods.forEach(p=>{
-          if(PRODUCTS[cat]&&!PRODUCTS[cat].find(x=>x.name===p.name)){
-            PRODUCTS[cat].push(p);
-          }
-        });
-      });
-    }
+    window._mgrCustomShared=snap.exists()?(snap.data().products||{}):{};
+    applyZoneProducts();
+  });
+  window.fsLib.onSnapshot(window.fsLib.doc(fdb,'catalogue','mgr_custom_nord'),snap=>{
+    window._mgrCustomNord=snap.exists()?(snap.data().products||{}):null;
+    applyZoneProducts();
   });
   // Listen for tarifs
   window.fsLib.onSnapshot(window.fsLib.doc(fdb,'tarifs','prices'),snap=>{
-    if(snap.exists()){
-      const data=snap.data();
-      TARIFS={...DEFAULT_TARIFS,...data};
-    }
+    window._tShared=snap.exists()?snap.data():{};
+    recomputeTarifs();
+  });
+  window.fsLib.onSnapshot(window.fsLib.doc(fdb,'tarifs','prices_nord'),snap=>{
+    window._tNord=snap.exists()?snap.data():null;
+    recomputeTarifs();
   });
   // Listen for pertes PDV
   window.fsLib.onSnapshot(window.fsLib.query(window.fsLib.collection(fdb,'pertes_pdv'),window.fsLib.orderBy('timestamp','desc')),snap=>{
@@ -901,9 +925,9 @@ function pk(n){
 function pdel(){st.pin=st.pin.slice(0,-1);document.querySelectorAll('.pdot').forEach((d,i)=>d.classList.toggle('filled',i<st.pin.length));}
 function checkPin(){
   if(st.pin===PINS[st.profile]){
-    if(st.profile==='chef')openChef();
-    else if(st.profile==='manager'||st.profile==='managerNord'){MGR_ZONE=st.profile==='managerNord'?'Nord':'Ouest';lastSeenMgr=Date.now();openManager();}
-    else{st.storeKey=st.profile;openStore();}
+    if(st.profile==='chef'){setZone('Ouest');openChef();}
+    else if(st.profile==='manager'||st.profile==='managerNord'){MGR_ZONE=st.profile==='managerNord'?'Nord':'Ouest';setZone(MGR_ZONE);lastSeenMgr=Date.now();openManager();}
+    else{st.storeKey=st.profile;setZone(zoneOf(st.storeKey));openStore();}
   }else{
     document.getElementById('perr').textContent='Code incorrect. Réessayez.';
     st.pin='';document.querySelectorAll('.pdot').forEach(d=>d.classList.remove('filled'));
@@ -2845,9 +2869,9 @@ function openAddProductMgr(cat){
   const catProds=(window._mgrCustomProds=window._mgrCustomProds||{});
   if(!catProds[cat])catProds[cat]=[];
   catProds[cat].push(newProd);
-  window.fsLib.setDoc(window.fsLib.doc(window.firestoreDB,'catalogue','mgr_custom'),{products:window._mgrCustomProds})
+  window.fsLib.setDoc(window.fsLib.doc(window.firestoreDB,'catalogue',CUR_ZONE==='Nord'?'mgr_custom_nord':'mgr_custom'),{products:window._mgrCustomProds})
     .then(()=>{
-      alert('"'+name.trim()+'" ajouté à l’onglet '+label+' ! Visible dans les commandes PDV.');
+      alert('"'+name.trim()+'" ajouté à l’onglet '+label+' ! Visible dans les commandes des PDV de la zone '+CUR_ZONE+'.');
       // Re-render current tab
       const activeTc=document.querySelector('#sm-tcs .tc.active');
       if(activeTc)renderMgrCat(activeTc.id,cat);
@@ -2918,10 +2942,10 @@ function renderSettings(tcid){
   // Info banner
   const info=document.createElement('div');
   info.style.cssText='background:rgba(123,94,167,.08);border-radius:9px;padding:12px 14px;font-size:11px;color:var(--pu);margin-bottom:16px;border:.5px solid rgba(123,94,167,.2);';
-  info.innerHTML='<strong>Codes PIN</strong><br>Modifiez les codes d’acces. Les changements s’appliquent immediatement sur tous les appareils.';
+  info.innerHTML='<strong>Codes PIN</strong><br>Modifiez les codes d’accès de votre secteur ('+MGR_ZONE+') : le vôtre et ceux de vos points de vente. Les changements s’appliquent immédiatement sur tous les appareils.';
   wrapper.appendChild(info);
   // PIN list
-  const allKeys=['chef','manager','managerNord',...STORE_KEYS];
+  const allKeys=[MGR_ZONE==='Nord'?'managerNord':'manager',...zoneStores()]; // chacun son secteur : son code + ceux de ses PDV
   allKeys.forEach(key=>{
     const card=document.createElement('div');
     card.style.cssText='background:white;border:.5px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;';
@@ -2960,6 +2984,7 @@ function renderSettings(tcid){
 function openPinEdit(key){
   const label=PIN_LABELS[key];
   const current=PINS[key];
+  if(![MGR_ZONE==='Nord'?'managerNord':'manager',...zoneStores()].includes(key)){alert('Ce code ne dépend pas de votre secteur.');return;}
   // Show current (masked) and ask for new
   const newPin=prompt('Nouveau code PIN pour "'+label+'" (4 chiffres) :');
   if(newPin===null)return;
@@ -2971,7 +2996,7 @@ function openPinEdit(key){
   }
   PINS[key]=newPin;
   // Save to Firebase
-  window.fsLib.setDoc(window.fsLib.doc(window.firestoreDB,'settings','pins'),{...PINS})
+  window.fsLib.setDoc(window.fsLib.doc(window.firestoreDB,'settings','pins'),{[key]:newPin},{merge:true})
     .then(()=>{
       alert('Code PIN de "'+label+'" change avec succes !');
       // Refresh display
@@ -2982,8 +3007,16 @@ function openPinEdit(key){
 }
 
 // Save tarifs to Firebase
-async function saveTarifs(){
-  await window.fsLib.setDoc(window.fsLib.doc(window.firestoreDB,'tarifs','prices'),TARIFS);
+async function saveTarif(key,val){
+  const {doc,setDoc}=window.fsLib,fdb=window.firestoreDB;
+  if(key.startsWith('LABO__')||CUR_ZONE!=='Nord'){
+    // prix LABO (communs) ou prix fournisseur de la zone Ouest
+    await setDoc(doc(fdb,'tarifs','prices'),{[key]:val},{merge:true});
+  }else{
+    // prix fournisseur de la zone Nord : 1re modification = copie des prix fournisseurs actuels, puis ses propres prix
+    const data=window._tNord?{[key]:val}:Object.fromEntries(Object.entries({...TARIFS,[key]:val}).filter(([k])=>!k.startsWith('LABO__')));
+    await setDoc(doc(fdb,'tarifs','prices_nord'),data,{merge:true});
+  }
 }
 
 // Send manager notice to all PDV
@@ -3048,7 +3081,7 @@ function openPriceEdit(key,name,currentPrice,priceEl){
   if(isNaN(val)||val<0){alert('Prix invalide.');return;}
   TARIFS[key]=val;
   if(priceEl)priceEl.textContent=val.toFixed(2).replace('.',',')+' €';
-  saveTarifs().then(()=>{}).catch(e=>alert('Erreur sauvegarde: '+e.message));
+  saveTarif(key,val).then(()=>{}).catch(e=>alert('Erreur sauvegarde: '+e.message));
 }
 
 // ---- RENDER PERTES CHEF ----
